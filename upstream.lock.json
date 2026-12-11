@@ -1,9 +1,12 @@
 {
   "repository": "zai-org/ZCode",
-  "release_tag": "v4.0.0",
-  "release_published_at": "2026-11-23T08:14:37Z",
+  "manifest_url": "https://zcode.z.ai/api/v1/releases/electron/manifest?platform=darwin-x86_64&channel=1",
+  "latest_version": "4.2.0",
+  "release_tag": "v4.2.0",
+  "dmg_url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/macos-x64/ZCode-4.2.0-mac-x64.dmg",
+  "zip_url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/macos-x64/ZCode-4.2.0-mac-x64.zip",
   "default_branch": "main",
   "default_branch_commit": "82a618d43999f50b22115cfba5d602ec2c6b9e8b",
   "checked_at": "2026-12-11T00:00:00Z",
-  "note": "Update via scripts/check-upstream.sh; commit changes deliberately."
+  "note": "Version truth source is the official electron update manifest; GitHub tags/releases may lag."
 }

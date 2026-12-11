@@ -3,7 +3,7 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 VERSION=${1:-}
 if [ -z "$VERSION" ]; then
-  VERSION=$(python3 -c "import json;print(json.load(open('$ROOT/upstream.lock.json')).get('release_tag',''))")
+  VERSION=$(python3 -c "import json;print(json.load(open('$ROOT/upstream.lock.json')).get('latest_version',''))")
 fi
 TAG=$VERSION
 case "$TAG" in v*) ;; *) TAG="v$TAG";; esac
@@ -18,7 +18,19 @@ RUNTIME="$RUNTIME_DIR/Electron.app"
 mkdir -p "$UPSTREAM_DIR" "$OUT_DIR" "$RUNTIME_DIR"
 
 if [ ! -f "$DMG" ]; then
-  url="https://github.com/zai-org/ZCode/releases/download/${TAG}/ZCode-${NUM}-mac-${ARCH}.dmg"
+  # Version truth source: official electron update manifest. GitHub Releases can lag.
+  manifest_url="${ZCODE_MANIFEST_URL:-https://zcode.z.ai/api/v1/releases/electron/manifest?platform=darwin-${ARCH}&channel=1}"
+  manifest="$UPSTREAM_DIR/manifest-${NUM}.yaml"
+  url=""
+  if curl -fsSL --max-time 30 "$manifest_url" -o "$manifest"; then
+    manifest_version=$(python3 -c "import re;t=open('$manifest').read();m=re.search(r'^version:\\s*(\\S+)',t,re.M);print(m.group(1) if m else '')")
+    if [ "$manifest_version" = "$NUM" ]; then
+      url=$(python3 -c "import re;t=open('$manifest').read();u=re.findall(r'-\\s*url:\\s*(\\S+)',t);print(next((x for x in u if x.lower().endswith('.dmg')), ''))")
+    fi
+  fi
+  if [ -z "$url" ]; then
+    url="https://github.com/zai-org/ZCode/releases/download/${TAG}/ZCode-${NUM}-mac-${ARCH}.dmg"
+  fi
   echo "download $url"
   curl -fL --retry 3 --retry-delay 2 "$url" -o "$DMG"
 fi

@@ -1,6 +1,8 @@
 # ZCode macOS 12 Alive
 
-把上游 [zai-org/ZCode](https://github.com/zai-org/ZCode) 的 macOS 构建自动 repack 成兼容 **macOS 12 (Monterey)** 的版本，并跟踪上游代码/发布更新。
+把上游 [zai-org/ZCode](https://github.com/zai-org/ZCode) 的 macOS 构建自动 repack 成兼容 **macOS 12 (Monterey)** 的版本，并跟踪上游代码/官方更新源。
+
+> 注意：GitHub Releases/Tags 可能滞后；当前官方 electron 更新 manifest 已提供 **4.2.0**，本项目以该 manifest 为版本真相源，同时用 GitHub `main` commit 跟踪源码。
 
 ## 目标
 
@@ -21,7 +23,7 @@ scripts/
 docs/
   REPACK-USER-MANUAL.md   # 使用手册
 patches/                  # 源码/兼容补丁说明（当前主要使用引擎内置 D20 等长补丁）
-upstream.lock.json        # 上游版本锁（release tag / commit）
+upstream.lock.json        # 上游版本锁（official manifest version / GitHub main commit）
 .github/workflows/        # 跟踪更新 + 手动/自动构建
 ```
 
@@ -69,7 +71,8 @@ scripts/repack/repack-zcode-macos12.sh \
 `.github/workflows/track-upstream.yml` 每天检查：
 
 1. 上游 `releases/latest` 的 tag / 发布时间；
-2. 上游 `main` 的最新 commit；
+2. 官方 electron 更新 manifest 的版本/资产 URL；
+3. 上游 `main` 的最新 commit；
 3. 与 `upstream.lock.json` 对比，发现变化时在 macOS runner 上执行 `repack-release.sh` 并上传 artifact。
 
 `.github/workflows/repack-release.yml` 提供手动 `workflow_dispatch`，输入版本即可构建。
