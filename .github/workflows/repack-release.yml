@@ -1,0 +1,34 @@
+name: Repack ZCode for macOS 12
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Upstream release tag (e.g. v4.0.0)'
+        required: false
+        default: 'v4.0.0'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify toolchain
+        run: |
+          python3 --version
+          xcode-select -p
+          sw_vers
+      - name: Repack and verify
+        env:
+          ZCODE_VERSION: ${{ inputs.version }}
+        run: |
+          ./scripts/repack-release.sh "$ZCODE_VERSION"
+      - name: Upload macOS 12 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZCode-macos12-x64
+          path: dist/ZCode-*-macos12-x64.zip
+          if-no-files-found: error

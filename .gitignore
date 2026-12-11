@@ -1,0 +1,8 @@
+dist/
+upstream/*.dmg
+upstream/*.zip
+upstream/*.pkg
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/

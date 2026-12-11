@@ -1,0 +1,63 @@
+name: Track upstream and build
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+      tag: ${{ steps.check.outputs.tag }}
+      commit: ${{ steps.check.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check upstream
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/check-upstream.sh
+          ./scripts/check-upstream.sh
+  build:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: macos-13
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repack latest release
+        env:
+          ZCODE_VERSION: ${{ needs.check.outputs.tag }}
+        run: |
+          chmod +x scripts/*.sh scripts/repack/*.sh
+          ./scripts/repack-release.sh "$ZCODE_VERSION"
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZCode-macos12-x64-${{ needs.check.outputs.tag }}
+          path: dist/ZCode-*-macos12-x64.zip
+          if-no-files-found: error
+      - name: Update upstream lock
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+          COMMIT: ${{ needs.check.outputs.commit }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p='upstream.lock.json'
+          d=json.load(open(p))
+          d['release_tag']=os.environ['TAG']
+          d['default_branch_commit']=os.environ['COMMIT']
+          d['checked_at']=__import__('datetime').datetime.utcnow().replace(microsecond=0).isoformat()+'Z'
+          json.dump(d,open(p,'w'),indent=2,ensure_ascii=False); open(p,'a').write('\n')
+          PY
+          git config user.name 'macos12-alive bot'
+          git config user.email 'bot@macos12-alive.invalid'
+          git add upstream.lock.json
+          git diff --cached --quiet || git commit -m "chore: track upstream $TAG"
+          git push
