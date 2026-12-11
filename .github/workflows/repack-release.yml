@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Upstream release tag (e.g. v4.0.0)'
+        description: 'Upstream release version (e.g. v4.2.0)'
         required: false
         default: 'v4.2.0'
 

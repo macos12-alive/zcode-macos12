@@ -61,3 +61,10 @@ plist.LSMinimumSystemVersion = 12.0
 - Result: build success (3m27s)
 - Artifact: `ZCode-macos12-x64` (336,475,977 bytes)
 - Source: official ZCode electron update manifest (`version: 4.2.0`)
+
+## Published GitHub Release
+
+- Release: https://github.com/macos12-alive/zcode-macos12/releases/tag/v4.2.0
+- Asset: `ZCode-4.2.0-macos12-x64.zip` (338,756,451 bytes)
+- SHA256: `1101e154d1a0d9a511449a90ef7a1bf19de321bb5991ab9a0022463bc25bb1b7`
+- Workflow run: https://github.com/macos12-alive/zcode-macos12/actions/runs/48718688075

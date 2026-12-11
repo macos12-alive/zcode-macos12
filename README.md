@@ -96,6 +96,12 @@ codesign --verify --deep --strict dist/ZCode.app
 
 在 macOS 12 实机上启动 `dist/ZCode.app`；首次启动前如遇旧 Saved State，可清理 `~/Library/Saved Application State/<bundle-id>.savedState`。
 
+## Releases
+
+GitHub Releases：https://github.com/macos12-alive/zcode-macos12/releases
+
+当前最新：`v4.2.0`（macOS 12 x64，`ZCode-4.2.0-macos12-x64.zip`）。
+
 ## 注意
 
 - 本项目发布的是**重打包产物**，不修改上游源码；上游代码/二进制仍遵循其许可证；
