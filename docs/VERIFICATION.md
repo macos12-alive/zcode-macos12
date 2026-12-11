@@ -1,0 +1,31 @@
+# Verification
+
+Local verification on macOS 13.7 Intel:
+
+```text
+$ ./scripts/repack-release.sh v4.0.0
+preflight status=GO verdict=REPACKABLE blockers=[]
+runtime verified: Electron 43.9.1
+build status=BLOCKED verdict=REPACKABLE blockers=[]
+signature verified
+updater configuration removed
+native modules: 3 (sshcrypto skipped)
+smoke probe=STABLE stable=True
+target_macos = 12.0.0
+plist.LSMinimumSystemVersion = 12.0
+required binaries: 16 optional: 7 unknown: 0
+host baseline checks passed
+stage all: OK
+REPACK_RELEASE_RC=0
+```
+
+Artifacts:
+
+- `dist/ZCode.app`
+- `dist/ZCode-4.0.0-macos12-x64.zip` (243 MB)
+- `app.asar` md5: `a0153f1be2ff0d528a69f0ab790a6ae0`
+
+Notes:
+
+- Build report for upstream v4.0.0 has no ZCode-specific compatibility patches (its payload did not contain the v4.1.2 ClipboardItem pattern); the engine still performs all standard checks.
+- The GitHub Actions workflow can build any upstream release tag with the same script.

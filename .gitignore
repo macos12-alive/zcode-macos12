@@ -1,7 +1,5 @@
 dist/
-upstream/*.dmg
-upstream/*.zip
-upstream/*.pkg
+upstream/
 .DS_Store
 __pycache__/
 *.pyc
