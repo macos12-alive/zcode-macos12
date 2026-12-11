@@ -27,7 +27,7 @@ jobs:
   build:
     needs: check
     if: needs.check.outputs.changed == 'true'
-    runs-on: macos-13
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Repack latest release

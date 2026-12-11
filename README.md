@@ -8,7 +8,7 @@
 - 下载上游 **x64** macOS release（Intel 分发目标）；
 - 用 `scripts/electron-repack` 将 Electron 44 运行时替换为 **Electron 43.9.1 x64**（`minos=12.0`），并自动应用最小兼容补丁；
 - 对产物做 `codesign` / Mach-O minOS / 启动 smoke 验证；
-- 通过 GitHub Actions 在 macOS runner 上生成可下载 artifact。
+- 通过 GitHub Actions 在 macOS Intel runner（`macos-15-intel`）上生成可下载 artifact。
 
 ## 目录
 
