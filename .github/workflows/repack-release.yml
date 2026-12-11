@@ -9,7 +9,7 @@ on:
         default: 'v4.2.0'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -21,9 +21,16 @@ jobs:
           python3 --version
           xcode-select -p
           sw_vers
+      - name: Resolve version
+        id: version
+        run: |
+          v="${{ inputs.version }}"
+          v="${v#v}"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
       - name: Repack and verify
         env:
-          ZCODE_VERSION: ${{ inputs.version }}
+          ZCODE_VERSION: ${{ steps.version.outputs.tag }}
         run: |
           ./scripts/repack-release.sh "$ZCODE_VERSION"
       - name: Upload macOS 12 artifact
@@ -32,3 +39,16 @@ jobs:
           name: ZCode-macos12-x64
           path: dist/ZCode-*-macos12-x64.zip
           if-no-files-found: error
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ZCode ${{ steps.version.outputs.tag }} for macOS 12 (x64)
+          body: |
+            ZCode ${{ steps.version.outputs.version }} repacked for macOS 12 (Monterey), x86_64.
+
+            Source: official ZCode electron update manifest.
+            Output: ad-hoc signed; `LSMinimumSystemVersion=12.0`.
+          files: dist/ZCode-*-macos12-x64.zip
+          overwrite_files: true
+          generate_release_notes: true
