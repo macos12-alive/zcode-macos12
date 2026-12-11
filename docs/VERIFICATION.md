@@ -29,3 +29,13 @@ Notes:
 
 - Build report for upstream v4.0.0 has no ZCode-specific compatibility patches (its payload did not contain the v4.1.2 ClipboardItem pattern); the engine still performs all standard checks.
 - The GitHub Actions workflow can build any upstream release tag with the same script.
+
+## GitHub Actions verification
+
+- Workflow: `Repack ZCode for macOS 12`
+- Run: https://github.com/macos12-alive/zcode-macos12/actions/runs/48711642745
+- Result: build job **success** (3m25s)
+- Artifact: `ZCode-macos12-x64` (253,445,658 bytes)
+- Upstream tracker: https://github.com/macos12-alive/zcode-macos12/actions/runs/48712199577
+  - check: success
+  - build: skipped (`changed=false`)
