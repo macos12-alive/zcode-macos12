@@ -19,7 +19,9 @@ mkdir -p "$UPSTREAM_DIR" "$OUT_DIR" "$RUNTIME_DIR"
 
 if [ ! -f "$DMG" ]; then
   # Version truth source: official electron update manifest. GitHub Releases can lag.
-  manifest_url="${ZCODE_MANIFEST_URL:-https://zcode.z.ai/api/v1/releases/electron/manifest?platform=darwin-${ARCH}&channel=1}"
+  manifest_platform_arch=x86_64
+  [ "$ARCH" = "arm64" ] && manifest_platform_arch=aarch64
+  manifest_url="${ZCODE_MANIFEST_URL:-https://zcode.z.ai/api/v1/releases/electron/manifest?platform=darwin-${manifest_platform_arch}&channel=1}"
   manifest="$UPSTREAM_DIR/manifest-${NUM}.yaml"
   url=""
   if curl -fsSL --max-time 30 "$manifest_url" -o "$manifest"; then
