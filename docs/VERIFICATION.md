@@ -54,3 +54,10 @@ plist.LSMinimumSystemVersion = 12.0
 - Artifact: `dist/ZCode-4.2.0-macos12-x64.zip` (323 MB)
 - `app.asar` md5: `54cf5b47e7aca861248a6865f05527c8`
 - Bundle version: `4.2.0`
+
+## GitHub Actions upstream 4.2.0 verification
+
+- Run: https://github.com/macos12-alive/zcode-macos12/actions/runs/48717275842
+- Result: build success (3m27s)
+- Artifact: `ZCode-macos12-x64` (336,475,977 bytes)
+- Source: official ZCode electron update manifest (`version: 4.2.0`)
