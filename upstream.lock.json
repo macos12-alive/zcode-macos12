@@ -7,6 +7,6 @@
   "zip_url": "https://cdn-zcode.z.ai/zcode/electron/releases/4.2.0/macos-x64/ZCode-4.2.0-mac-x64.zip",
   "default_branch": "main",
   "default_branch_commit": "82a618d43999f50b22115cfba5d602ec2c6b9e8b",
-  "checked_at": "2026-12-18T10:02:53Z",
+  "checked_at": "2026-12-19T09:24:39Z",
   "note": "Version truth source is the official electron update manifest; GitHub tags/releases may lag."
 }
